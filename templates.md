@@ -3,12 +3,12 @@
 **Contribution:** Create the approved single-file Markdown template catalogue, authoring structure, and formatting reference. No private source material is included.
 
 **Edited by:** ChatGPT  
-**Edited on:** 2026-11-11 (Europe/Vienna)  
-**Edit contribution:** Add a clearly labeled sample template for the authorized end-to-end workflow test; preserve the existing starter and formatting reference.
+**Edited on:** 2026-12-02 (Europe/Vienna)  
+**Edit contribution:** Add the project build-plan template. The earlier sample and formatting reference are recorded in the change history.
 
 # templates
 
-**Catalogue version:** 1.1.0  
+**Catalogue version:** 1.2.0  
 **Purpose:** Keep reusable document templates in one readable file that people and AI assistants can use without changing the master.  
 **Publication:** This file is suitable for a public repository. Store completed documents and private connection details elsewhere.
 
@@ -28,6 +28,7 @@ The named file `templates.md` is a stable entry point. Versions belong inside th
 | --- | --- | --- | --- | --- |
 | `template-definition` | [Template definition](#template-definition) | Design and document a reusable Markdown template | 1.0.0 | Active |
 | `template-system-test` | [Template system test](#template-system-test) | Test the workflow with clearly labeled sample content | 1.0.0 | Active — sample test only |
+| `project-build-plan` | [Project build plan](#project-build-plan) | Organize project tasks, dates and completion evidence | 1.0.0 | Active |
 
 The initial template-definition starter is retained; the template-system-test entry is a sample for verification only. Add domain templates when their purpose and content are requested. No existing deep-work, finance, meeting, or conversation-capture procedure is replaced by this catalogue.
 
@@ -258,6 +259,85 @@ The body uses headings, paragraphs, emphasis, a table, nested bullets, numbered 
 
 ---
 
+<!-- template:project-build-plan:start -->
+## Project build plan
+
+| Field | Value |
+| --- | --- |
+| Template ID | `project-build-plan` |
+| Version | 1.0.0 |
+| Status | Active |
+| Purpose | Maintain a readable project queue, task lifecycle and verified completion history. |
+| Use when | Creating a project plan, migrating a backlog or resuming ongoing work. |
+
+### Required inputs
+
+Project objective, authoritative destination, timezone, approved priorities, and the known owner, status, acceptance criteria and evidence for each existing task. Supply a mirror, session checkpoint, or release policy when applicable.
+
+### Human and AI instructions
+
+Copy the body and promote its project title to H1 and its five numbered sections to H2. Repeat a record for each task. Keep permanent IDs when priorities change. Place each record in its current section. A checklist can link to those records. Record assignment, start and completion as separate events. Preserve the precision of source dates. Use “Unrecorded” for missing historical evidence and “Unassigned”, “Not started”, or “Open” for future events. Keep an empty section readable by stating its current condition. For a long record, use a short table row linking to its full details in the same section. Carry its source, acceptance criteria, dependencies and owner with it on every move.
+
+### Template body
+
+<!-- template-body:project-build-plan:start -->
+**{{authorship_role}}:** {{author}}  
+**{{authorship_date_label}}:** {{date_and_timezone}}  
+**Contribution:** {{scope_of_edit}}
+
+#### {{project_name}} build plan
+
+Template `project-build-plan` v1.0.0 · Timezone {{project_timezone}}
+
+##### 1. Current work
+
+**Objective** — {{project_outcome}}  
+**Task** — {{stable_id}} · {{task_title}} · {{status}}  
+**Accountable owner / assigned collaborator** — {{owner}} / {{collaborator_or_unassigned}}  
+**Assigned at / started at / completed at** — {{assigned}} / {{started}} / {{completed}}  
+**Next action** — {{next_observable_step}}  
+**Done when** — {{acceptance_criteria}}  
+**Source and dependencies** — {{references}}
+
+##### 2. Next tasks
+
+| Priority | Task ID and outcome | Owner / collaborator | Assigned / started / completed | Next action, acceptance and sources |
+| --- | --- | --- | --- | --- |
+| {{rank}} | {{id_and_title}} | {{owner_and_collaborator}} | {{assigned_started_completed}} | {{next_step_finish_condition_and_sources}} |
+
+##### 3. Paused, blocked, and awaiting approval
+
+| Task ID and state | Owner / collaborator | Assigned / started / completed | Reason and unblocker | Resume condition, acceptance and sources |
+| --- | --- | --- | --- | --- |
+| {{id_and_state}} | {{owner_and_collaborator}} | {{assigned_started_completed}} | {{reason_and_responsible_role}} | {{resume_condition_acceptance_and_sources}} |
+
+##### 4. Completed work
+
+| Task ID and outcome | Owner / collaborator / verifier | Assigned at | Started at | Completed at | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| {{id_and_verified_outcome}} | {{owner_collaborator_and_verifier}} | {{assigned}} | {{started}} | {{completion_timestamp}} | {{evidence_and_remaining_gates}} |
+
+##### 5. Sources and maintenance
+
+**Accepted plan** — {{authoritative_location}}  
+**Requirements and handoff** — {{sources_and_restart_route}}  
+**Publication and mirror** — {{project_specific_rules}}  
+**Update rule** — {{who_updates_the_plan_when_a_task_changes_and_how_it_is_verified}}
+<!-- template-body:project-build-plan:end -->
+
+### End of template body
+
+### Completion checks
+
+- The next action and its finish condition are visible at the top.
+- Each task has one identity and one current status. Existing work, dependencies, evidence and links survive migration.
+- Recorded times distinguish assignment, start, verification and completion. Unknown dates retain their original precision.
+- The accepted destination and any mirror are explicit. Existing recovery links open the intended section.
+
+<!-- template:project-build-plan:end -->
+
+---
+
 ## Markdown formatting reference
 
 Use the range of Markdown constructs to organize context appropriately. This is a reference, not a requirement to use every construct in every template. Extensions differ between applications; readable content must survive without a specific plugin or renderer.
@@ -371,3 +451,4 @@ Text equivalent: choose the template, copy its body, complete a separate documen
 | --- | --- | --- |
 | 2026-11-11 | 1.0.0 | Establish the one-file catalogue, template-definition starter, and Markdown formatting reference. |
 | 2026-11-11 | 1.1.0 | Add the template-system-test sample for authorized end-to-end verification. |
+| 2026-12-02 | 1.2.0 | Add the project build-plan template, version 1.0.0. |
