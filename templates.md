@@ -6,9 +6,13 @@
 **Edited on:** 2026-12-02 (Europe/Vienna)  
 **Edit contribution:** Add the project build-plan template. The earlier sample and formatting reference are recorded in the change history.
 
+**Edited by:** ChatGPT  
+**Edited on:** 2026-12-18 (Europe/Vienna)  
+**Edit contribution:** Extend the project build plan with phase checklists and delivery review.
+
 # templates
 
-**Catalogue version:** 1.2.0  
+**Catalogue version:** 1.3.0  
 **Purpose:** Keep reusable document templates in one readable file that people and AI assistants can use without changing the master.  
 **Publication:** This file is suitable for a public repository. Store completed documents and private connection details elsewhere.
 
@@ -28,7 +32,7 @@ The named file `templates.md` is a stable entry point. Versions belong inside th
 | --- | --- | --- | --- | --- |
 | `template-definition` | [Template definition](#template-definition) | Design and document a reusable Markdown template | 1.0.0 | Active |
 | `template-system-test` | [Template system test](#template-system-test) | Test the workflow with clearly labeled sample content | 1.0.0 | Active — sample test only |
-| `project-build-plan` | [Project build plan](#project-build-plan) | Organize project tasks, dates and completion evidence | 1.0.0 | Active |
+| `project-build-plan` | [Project build plan](#project-build-plan) | Plan phases, track tasks and verify deliverables | 1.1.0 | Active |
 
 The initial template-definition starter is retained; the template-system-test entry is a sample for verification only. Add domain templates when their purpose and content are requested. No existing deep-work, finance, meeting, or conversation-capture procedure is replaced by this catalogue.
 
@@ -265,18 +269,24 @@ The body uses headings, paragraphs, emphasis, a table, nested bullets, numbered 
 | Field | Value |
 | --- | --- |
 | Template ID | `project-build-plan` |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Active |
-| Purpose | Maintain a readable project queue, task lifecycle and verified completion history. |
+| Purpose | Plan phased work, track tasks and compare promised deliverables with verified results. |
 | Use when | Creating a project plan, migrating a backlog or resuming ongoing work. |
 
 ### Required inputs
 
 Project objective, authoritative destination, timezone, approved priorities, and the known owner, status, acceptance criteria and evidence for each existing task. Supply a mirror, session checkpoint, or release policy when applicable.
 
+For a phased project, supply the phase order, objectives, deliverables, decision owners and acceptance tests. The project lead and each operator use the same plan. A simple queue may omit the phase fields.
+
 ### Human and AI instructions
 
 Copy the body and promote its project title to H1 and its five numbered sections to H2. Repeat a record for each task. Keep permanent IDs when priorities change. Place each record in its current section. A checklist can link to those records. Record assignment, start and completion as separate events. Preserve the precision of source dates. Use “Unrecorded” for missing historical evidence and “Unassigned”, “Not started”, or “Open” for future events. Keep an empty section readable by stating its current condition. For a long record, use a short table row linking to its full details in the same section. Carry its source, acceptance criteria, dependencies and owner with it on every move.
+
+For phased work, repeat the phase checklist in sequence. Use it as a summary keyed to stable task IDs. Keep each full task record in exactly one of sections 1–4. A phase may span several task states. One record can cover adjacent IDs only when they share all tracking fields. List shared defaults once and record exceptions beside the task.
+
+Check a task only after its acceptance test passes and evidence is linked. Close a phase only when every required task and its deliverable pass. Count verified phases, including blocked phases in the denominator. Draw one square per phase up to ten. Above ten, use ten squares and fill floor(10 × verified / total). Always show the exact count. With zero phases use “Not scoped”. When a check fails, reopen the affected work and recompute. Update the outcome and deliverables table at each review. Mark omissions and substitutions explicitly.
 
 ### Template body
 
@@ -287,17 +297,37 @@ Copy the body and promote its project title to H1 and its five numbered sections
 
 #### {{project_name}} build plan
 
-Template `project-build-plan` v1.0.0 · Timezone {{project_timezone}}
+Template `project-build-plan` v1.1.0 · Timezone {{project_timezone}}
 
 ##### 1. Current work
 
 **Objective** — {{project_outcome}}  
+**Verified phases** — {{progress_bar}} {{verified_count}} of {{phase_count}} · {{verified_task_count}} of {{task_count}} tasks  
+**Next decision** — {{decision_owner_action_and_scope}}  
 **Task** — {{stable_id}} · {{task_title}} · {{status}}  
 **Accountable owner / assigned collaborator** — {{owner}} / {{collaborator_or_unassigned}}  
 **Assigned at / started at / completed at** — {{assigned}} / {{started}} / {{completed}}  
 **Next action** — {{next_observable_step}}  
 **Done when** — {{acceptance_criteria}}  
 **Source and dependencies** — {{references}}
+
+###### Phase {{phase_id}} — {{phase_title}}
+
+**Objective** — {{observable_result}}  
+**Entry conditions** — {{dependencies_and_approval}}  
+**Deliverable** — {{output_id_and_name}}
+
+- [ ] {{task_id}} — {{action_and_finish_condition}}
+- [ ] {{next_task_id}} — {{action_and_finish_condition}}
+
+**Accept when** — {{phase_test_and_verifier}}  
+**Outcome** — {{state_observation_evidence_and_remaining_work}}
+
+###### Deliverables and results
+
+| ID / phase | Promised output | Actual output and link | Verified by / date | Gap or next action |
+| --- | --- | --- | --- | --- |
+| {{output_id_and_phase}} | {{planned_result}} | {{actual_result_or_pending}} | {{verification_record}} | {{variance_or_none}} |
 
 ##### 2. Next tasks
 
@@ -317,6 +347,12 @@ Template `project-build-plan` v1.0.0 · Timezone {{project_timezone}}
 | --- | --- | --- | --- | --- | --- |
 | {{id_and_verified_outcome}} | {{owner_collaborator_and_verifier}} | {{assigned}} | {{started}} | {{completion_timestamp}} | {{evidence_and_remaining_gates}} |
 
+###### Final review
+
+**Result against objective** — {{observed_outcome_or_pending}}  
+**Reconciliation** — {{delivered_missing_and_substituted_outputs}}  
+**Handoff** — {{open_risks_next_owner_restart_link_and_review_date}}
+
 ##### 5. Sources and maintenance
 
 **Accepted plan** — {{authoritative_location}}  
@@ -328,6 +364,10 @@ Template `project-build-plan` v1.0.0 · Timezone {{project_timezone}}
 ### End of template body
 
 ### Completion checks
+
+- [ ] Each phase has an objective, dependencies, task IDs, acceptance test and outcome.
+- [ ] Recount completed tasks and phases from evidence. Check the displayed count and bar.
+- [ ] Match every promised output to a verified result or an explicit gap. Test the restart link.
 
 - The next action and its finish condition are visible at the top.
 - Each task has one identity and one current status. Existing work, dependencies, evidence and links survive migration.
@@ -452,3 +492,4 @@ Text equivalent: choose the template, copy its body, complete a separate documen
 | 2026-11-11 | 1.0.0 | Establish the one-file catalogue, template-definition starter, and Markdown formatting reference. |
 | 2026-11-11 | 1.1.0 | Add the template-system-test sample for authorized end-to-end verification. |
 | 2026-12-02 | 1.2.0 | Add the project build-plan template, version 1.0.0. |
+| 2026-12-18 | 1.3.0 | Extend project-build-plan to 1.1.0 with optional phase checklists, progress, outcome reports and deliverable reconciliation. |
